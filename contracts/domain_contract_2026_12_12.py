@@ -2,7 +2,7 @@
 Scheduled Milestone: Type Safety, Linting & Polish (2026-12-12).
 """
 
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 from pydantic import BaseModel, Field
 
 

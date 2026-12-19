@@ -179,12 +179,12 @@ def simulate_backtest_run(
         if idx >= config.warmup_bars and prev_equity > 0.0:
             bar_returns.append((equity - prev_equity) / prev_equity)
 
-        sig = signal_by_bar.get(idx)
-        if sig is not None:
+        next_sig = signal_by_bar.get(idx)
+        if next_sig is not None:
             if config.enforce_no_lookahead:
-                pending_target = sig
+                pending_target = next_sig
             else:
-                pending_target = sig
+                pending_target = next_sig
 
     total_return_pct = ((equity - config.initial_equity_quote) / config.initial_equity_quote) * 100.0
     sharpe, sortino = _annualized_sharpe_and_sortino(
